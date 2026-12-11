@@ -1,0 +1,13 @@
+name: qaei
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - xarray
+  - netCDF4
+  - pandas
+  - matplotlib
+  - cartopy
+  - tqdm

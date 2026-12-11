@@ -1,0 +1,105 @@
+# QAEI coursework - Premium (charter) airline: Gulfstream G650ER, LAX-JMK, one round trip per day | method: advanced | scenario: Business as usual (conventional Jet A-1)
+#---------------------------------------------------------------------------------------------------
+# Flights per year: 730.5 (2 x 365.25 days); cruise emissions only.
+# Monetary values in USD2024. Climate metric: discounted temperature response (2 %), relative to CO2.
+
+[Emissions (one year, cruise only)]
+Total fuel burn                                            =     1.202724e+07  kg fuel
+Total CO2 emissions                                        =     3.800606e+07  kg CO2        # 3.16 kg CO2 per kg fuel
+Total NOx emissions                                        =          95833.4  kg NOx        # NO2 mass basis
+Total nvPM number emissions                                =     1.733860e+22  particles
+Total nvPM mass emissions                                  =          1254.77  kg
+Fuel burn per flight                                       =          16464.4  kg fuel
+Cruise distance per flight                                 =          11237.6  km
+Cruise time per flight                                     =          12.0217  h
+Mean cruise EI NOx                                         =          7.96803  g/kg
+Mean cruise EI nvPM mass                                   =          104.328  mg/kg
+Mean cruise EI nvPM number                                 =     1.441611e+15  1/kg
+
+[Composition]
+NOx scaling factor vs GEOS-Chem case (28.1 Gg)             =     3.410440e-03  -
+Total change in global ozone                               =     5.783608e-04  Tg O3
+Area-mean change in ozone column                           =        0.0528818  mDU
+Population-weighted change in surface ozone                =        0.0187527  pptv
+Population-weighted change in surface PM2.5                =     1.755553e-03  ng/m3
+
+[Health]
+Ozone mortalities worldwide                                =         0.239824  deaths/yr
+PM2.5 mortalities worldwide                                =         0.203785  deaths/yr
+Total air-quality mortalities worldwide                    =         0.443609  deaths/yr
+
+[Climate (temperature response, damage-equivalent CO2 at 2 %)]
+Climate impact of CO2                                      =          38006.1  tCO2
+Climate impact of NOx                                      =          10974.9  tCO2eq        # 114.5 kgCO2e/kgNOx (GWP100 basic: 34.7)
+Climate impact due to NOx and CO2                          =            48981  tCO2eq
+Climate impact due to contrails                            =           337254  tCO2eq
+Total climate impact                                       =           386235  tCO2eq
+
+[Contrails]
+Annual contrail energy forcing                             =     6.359805e+17  J
+Mean contrail energy forcing per flight                    =     8.706098e+14  J
+Mean contrail energy forcing per km flown                  =     7.747733e+10  J/km
+Fraction of flights with net cooling contrail              =          9.58904  %
+Fraction of flights with net warming contrail              =           90.137  %
+Fraction of flights without persistent contrail            =         0.273973  %
+
+[Monetary value of environmental impacts (USD2024)]
+Climate cost: CO2                                          =     8.589370e+06  USD
+Climate cost: NOx                                          =     2.480326e+06  USD
+Climate cost: contrails                                    =     7.621935e+07  USD
+Climate cost: total                                        =     8.728905e+07  USD           # SCC = 226 USD/tCO2
+Air-quality cost: ozone                                    =     4.082905e+06  USD
+Air-quality cost: PM2.5                                    =     3.469363e+06  USD
+Air-quality cost: total                                    =     7.552269e+06  USD           # VSL = 17.0 M USD
+Total environmental cost                                   =     9.484132e+07  USD
+Environmental cost per available seat-km                   =         0.608066  USD/ASK
+Share of climate in environmental cost                     =          92.0369  %
+Annual fuel cost (for SAF comparison)                      =     9.361585e+06  USD           # 99 USD/bbl x 1
+
+[Advanced vs basic method (central estimates)]
+PM2.5 mortalities - basic (EPA log-linear)                 =         0.651743  deaths/yr
+PM2.5 mortalities - advanced (GEMM NCD+LRI)                =         0.203785  deaths/yr     # x0.31
+Ozone mortalities - basic (Jerrett 2009)                   =          0.64173  deaths/yr
+Ozone mortalities - advanced (GBD COPD > TMREL)            =         0.239824  deaths/yr     # x0.37
+NOx climate impact - basic (GWP100)                        =          3325.42  tCO2eq
+NOx climate impact - advanced                              =          10974.9  tCO2eq        # x3.30
+Contrail climate impact - basic (GWP100)                   =           188727  tCO2eq
+Contrail climate impact - advanced                         =           337254  tCO2eq        # x1.79
+Total environmental cost - basic                           =     7.401406e+07  USD
+Total environmental cost - advanced (central)              =     9.484132e+07  USD           # x1.28
+
+[Monte Carlo uncertainty (advanced method)]
+# N = 5000 samples; columns: mean, then 5th-95th percentile range
+Total environmental cost - mean                            =     9.983866e+07  USD           # 5-95 %: 3.78e+07 to 1.83e+08
+Climate cost - mean                                        =     9.229944e+07  USD           # 5-95 %: 3.06e+07 to 1.74e+08
+Air-quality cost - mean                                    =     7.539220e+06  USD           # 5-95 %: 1.11e+06 to 1.75e+07
+Climate impact (CO2 + NOx + contrails) - mean              =           383475  tCO2eq        # 5-95 %: 1.43e+05 to 6.55e+05
+PM2.5 mortalities - mean                                   =         0.203846  deaths/yr     # 5-95 %: 0.162 to 0.247
+Ozone mortalities - mean                                   =         0.240419  deaths/yr     # 5-95 %: 0.128 to 0.353
+Environmental cost per ASK - mean                          =         0.640106  USD/ASK       # 5-95 %: 0.242 to 1.17
+
+[Contribution to the variance of the total cost (rank correlation)]
+contrail cirrus ERF                                        =          65.4682  %
+discount rate (SCC and climate metric)                     =          32.6438  %
+value of a statistical life                                =          1.59821  %
+ozone COPD relative risk                                   =         0.189578  %
+NOx short-term O3 forcing                                  =         0.093271  %
+NOx CH4-related forcing                                    =     6.114743e-03  %
+ozone minimum-risk level                                   =     7.627905e-04  %
+GEMM PM2.5 risk coefficient                                =     4.244829e-05  %
+
+[Advanced method parameters]
+Damage-equivalent of NOx at 1.5 %                          =          86.3593  kgCO2e/kgNOx  # SCC 404 USD/t
+Damage-equivalent of contrails at 1.5 %                    =          1.42188  x GWP100
+Damage-equivalent of NOx at 2.0 %                          =          114.521  kgCO2e/kgNOx  # SCC 226 USD/t
+Damage-equivalent of contrails at 2.0 %                    =          1.78699  x GWP100
+Damage-equivalent of NOx at 2.5 %                          =          143.384  kgCO2e/kgNOx  # SCC 143 USD/t
+Damage-equivalent of contrails at 2.5 %                    =          2.13669  x GWP100
+Temperature model check: NOx GWP20 / GTP20                 =       610 / -169  per kg N      # Lee et al. 2021: 619 / -222
+Temperature model check: NOx GWP50 / GTP50                 =        205 / -60  per kg N      # Lee et al. 2021: 205 / -69
+Temperature model check: NOx GWP100 / GTP100               =         114 / 18  per kg N      # Lee et al. 2021: 114 / 13 (GWP100 calibrated)
+Population-weighted baseline PM2.5                         =          44.8056  ug/m3
+Population-weighted GEMM slope d(lnHR)/dPM                 =     5.858562e-03  per ug/m3     # basic: ln(1.01) = 0.0100
+Population-weighted baseline O3 (annual mean)              =          56.4227  ppbv
+Offset annual mean -> peak-season MDA8 (calibrated)        =                0  ppbv          # 90 % of people above 32.4 ppb
+Cause share of baseline deaths: NCD+LRI / COPD             =    0.787 / 0.060  -             # WHO 2019

@@ -1,0 +1,89 @@
+# QAEI coursework - Premium (charter) airline: Gulfstream G650ER, LAX-JMK, one round trip per day | method: advanced | scenario: Sulphur-free SAF: -50 % particles, -5 % NOx, 2x fuel price
+#---------------------------------------------------------------------------------------------------
+# Flights per year: 730.5 (2 x 365.25 days); cruise emissions only.
+# Monetary values in USD2024. Climate metric: discounted temperature response (2 %), relative to CO2.
+
+[Emissions (one year, cruise only)]
+Total fuel burn                                            =     1.202724e+07  kg fuel
+Total CO2 emissions                                        =     3.800606e+07  kg CO2        # 3.16 kg CO2 per kg fuel
+Total NOx emissions                                        =          91041.7  kg NOx        # NO2 mass basis
+Total nvPM number emissions                                =     8.669299e+21  particles
+Total nvPM mass emissions                                  =          627.387  kg
+Fuel burn per flight                                       =          16464.4  kg fuel
+Cruise distance per flight                                 =          11237.6  km
+Cruise time per flight                                     =          12.0217  h
+Mean cruise EI NOx                                         =          7.56963  g/kg
+Mean cruise EI nvPM mass                                   =          52.1638  mg/kg
+Mean cruise EI nvPM number                                 =     7.208056e+14  1/kg
+
+[Composition]
+NOx scaling factor vs GEOS-Chem case (28.1 Gg)             =     3.239918e-03  -
+Total change in global ozone                               =     5.494428e-04  Tg O3
+Area-mean change in ozone column                           =        0.0502377  mDU
+Population-weighted change in surface ozone                =        0.0178151  pptv
+Population-weighted change in surface PM2.5                =     1.667775e-03  ng/m3
+
+[Health]
+Ozone mortalities worldwide                                =         0.227833  deaths/yr
+PM2.5 mortalities worldwide                                =         0.193596  deaths/yr
+Total air-quality mortalities worldwide                    =         0.421429  deaths/yr
+
+[Climate (temperature response, damage-equivalent CO2 at 2 %)]
+Climate impact of CO2                                      =          38006.1  tCO2
+Climate impact of NOx                                      =          10426.2  tCO2eq        # 114.5 kgCO2e/kgNOx (GWP100 basic: 34.7)
+Climate impact due to NOx and CO2                          =          48432.2  tCO2eq
+Climate impact due to contrails                            =           269803  tCO2eq
+Total climate impact                                       =           318235  tCO2eq
+
+[Contrails]
+Annual contrail energy forcing                             =     5.087844e+17  J
+Mean contrail energy forcing per flight                    =     6.964879e+14  J
+Mean contrail energy forcing per km flown                  =     6.198187e+10  J/km
+Fraction of flights with net cooling contrail              =          9.58904  %
+Fraction of flights with net warming contrail              =           90.137  %
+Fraction of flights without persistent contrail            =         0.273973  %
+# Contrail EF scaled by 0.8 for the fuel scenario (see report).
+
+[Monetary value of environmental impacts (USD2024)]
+Climate cost: CO2                                          =     8.589370e+06  USD
+Climate cost: NOx                                          =     2.356310e+06  USD
+Climate cost: contrails                                    =     6.097548e+07  USD
+Climate cost: total                                        =     7.192116e+07  USD           # SCC = 226 USD/tCO2
+Air-quality cost: ozone                                    =     3.878760e+06  USD
+Air-quality cost: PM2.5                                    =     3.295895e+06  USD
+Air-quality cost: total                                    =     7.174655e+06  USD           # VSL = 17.0 M USD
+Total environmental cost                                   =     7.909582e+07  USD
+Environmental cost per available seat-km                   =         0.507115  USD/ASK
+Share of climate in environmental cost                     =          90.9292  %
+Annual fuel cost (for SAF comparison)                      =     1.872317e+07  USD           # 99 USD/bbl x 2
+
+[Advanced vs basic method (central estimates)]
+PM2.5 mortalities - basic (EPA log-linear)                 =         0.619156  deaths/yr
+PM2.5 mortalities - advanced (GEMM NCD+LRI)                =         0.193596  deaths/yr     # x0.31
+Ozone mortalities - basic (Jerrett 2009)                   =         0.609644  deaths/yr
+Ozone mortalities - advanced (GBD COPD > TMREL)            =         0.227833  deaths/yr     # x0.37
+NOx climate impact - basic (GWP100)                        =          3159.15  tCO2eq
+NOx climate impact - advanced                              =          10426.2  tCO2eq        # x3.30
+Contrail climate impact - basic (GWP100)                   =           150981  tCO2eq
+Contrail climate impact - advanced                         =           269803  tCO2eq        # x1.79
+Total environmental cost - basic                           =     6.434498e+07  USD
+Total environmental cost - advanced (central)              =     7.909582e+07  USD           # x1.23
+
+[Monte Carlo uncertainty (advanced method)]
+# N = 5000 samples; columns: mean, then 5th-95th percentile range
+Total environmental cost - mean                            =     8.531425e+07  USD           # 5-95 %: 3.35e+07 to 1.55e+08
+Climate cost - mean                                        =     7.815199e+07  USD           # 5-95 %: 2.69e+07 to 1.47e+08
+Air-quality cost - mean                                    =     7.162259e+06  USD           # 5-95 %: 1.05e+06 to 1.66e+07
+Climate impact (CO2 + NOx + contrails) - mean              =           324287  tCO2eq        # 5-95 %: 1.26e+05 to 5.5e+05
+PM2.5 mortalities - mean                                   =         0.193654  deaths/yr     # 5-95 %: 0.154 to 0.234
+Ozone mortalities - mean                                   =         0.228398  deaths/yr     # 5-95 %: 0.121 to 0.336
+Environmental cost per ASK - mean                          =         0.546984  USD/ASK       # 5-95 %: 0.214 to 0.995
+
+[SAF switch: benefit-cost (Monte Carlo)]
+Extra fuel cost of SAF                                     =     9.361585e+06  USD/yr        # 99 USD/bbl, 2x price
+Environmental benefit - mean                               =     1.452441e+07  USD/yr        # 5-95 %: 4.03e+06 to 2.84e+07
+Benefit-cost ratio - mean                                  =          1.55149  -             # 5-95 %: 0.431 to 3.03
+Benefit-cost ratio - median                                =          1.44943  -
+Probability that benefit > cost                            =            74.96  %
+Probability that benefit > cost at 152 USD/bbl             =             45.3  %
+Break-even SAF price premium (median)                      =          144.943  % of jet fuel price
